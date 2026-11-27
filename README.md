@@ -263,17 +263,15 @@ learning rate 선택 결과는 모델별로 뚜렷한 차이를 보였다. Fin-B
 |---|---:|---|---|
 | Fin-BB random init | 44.9M | 0.7578 ± 0.0107 | 0.7483 ± 0.0119 |
 | **Fin-BB** | 44.9M | **0.8149 ± 0.0117** | **0.8079 ± 0.0116** |
+| BERT-small | 28.8M | 0.8676 ± 0.0063 | 0.8640 ± 0.0063 |
 | FinBERT | 109.8M | 0.8966 ± 0.0079 | 0.8940 ± 0.0075 |
 | BERT-base | 109.5M | **0.9115 ± 0.0049** | **0.9096 ± 0.0045** |
 
-Fin-BB는 random initialization 대비 Accuracy와 Macro-F1가 각각 약 7.53%, 7.96%의 향상을 보였다.
+Fin-BB는 같은 구조의 random initialization보다 Accuracy가 5.71%p, Macro-F1이 5.96%p 높다. 두 모델은 동일한 architecture와 parameter size를 사용하고 pre-training 여부만 다르므로, 이 결과는 Bloomberg financial news를 이용한 pre-training이 Yahoo Finance sentence classification에 유의미한 성능 이점을 제공했음을 시사한다. 특히 두 corpus 사이에 약 10년의 temporal gap과 source difference가 존재함에도 성능 향상이 나타났다는 점에서, 과거 financial news에서 학습한 표현이 이후 시기의 동일 domain classification에도 활용될 수 있음을 확인하였다.
 
-두 모델은 동일한 architecture와 parameter size를 사용하고 pre-training 여부만 다르므로, 이 결과는 Bloomberg financial news를 이용한 pre-training이 Yahoo Finance sentence classification에 유의미한 성능 이점을 제공했음을 시사한다. 특히 두 corpus 사이에 약 10년의 temporal gap과 source difference가 존재함에도 성능 향상이 나타났다는 점에서, 과거 financial news에서 학습한 표현이 이후 시기의 동일 domain classification에도 활용될 수 있음을 확인하였다.
+반면 전체 모델 중에서는 BERT-base가 가장 높은 성능을 보였다. BERT-base는 Test Accuracy 0.9115, Macro-F1 0.9096을 기록했으며, BERT-small은 Fin-BB보다 높은 성능을 보였다. Fin-BB가 BERT 계열보다 훨씬 적은 pre-training corpus를 사용한다는 점과 학습 방식 차이를 고려할 필요가 있다. 
 
-반면 전체 모델 중에서는 BERT-base가 가장 높은 성능을 보였다. BERT-base는 Test Accuracy 0.9115, Macro-F1 0.9096을 기록했으며, FinBERT 역시 각각 0.8966, 0.8940으로 Fin-BB보다 높은 성능을 보였다. 이는 Fin-BB가 BERT 계열보다 약 2.4배 작은 model size와 훨씬 적은 pre-training corpus를 사용한다는 점을 고려할 필요가 있다. 
-
-한편, finance-specific model인 FinBERT도 general-domain BERT보다 우수하지는 않았다. BERT-base가 FinBERT보다 Test Accuracy에서 1.49 percentage points, Macro-F1에서 1.56 percentage points 높은 성능을 기록하였다. 이는 financial-domain pre-training 자체만으로 downstream performance가 결정되는 것은 아님을 보여준다. pre-training corpus와 downstream dataset 사이의 특성 차이, vocabulary, pre-training procedure 등 여러 요인이 함께 영향을 미칠 수 있으므로, BERT와 FinBERT의 성능 차이를 domain pre-training의 효과 하나만으로 해석해서는 안 된다. 
-
+한편, finance-specific model인 FinBERT도 general-domain BERT보다 우수하지는 않았다. BERT-base는 FinBERT보다 더 높은 성능을 기록하였다. 이는 financial-domain pre-training 자체만으로 downstream performance가 결정되는 것은 아님을 보여준다. pre-training corpus와 downstream dataset 사이의 특성 차이, vocabulary, pre-training procedure 등 여러 요인이 함께 영향을 미칠 수 있다. 
 
 아래 그림은 각 모델의 confusion matrix이다. 
 
