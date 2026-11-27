@@ -64,7 +64,7 @@ BERT는 Fin-BB보다 model size와 pre-training corpus가 훨씬 크지만 finan
 ---
 
 ## 4. Datasets
-[Bloomberg Financial News 120k](https://huggingface.co/datasets/genloop/bloomberg_financial_news_120k)는 약 120K 개의 라벨이 없는 document-level의 텍스트, [Yahoo Finance News Sentences](https://huggingface.co/datasets/ugursa/Yahoo-Finance-News-Sentences)는 약 25M 개의 bullish/neutral/bearish 라벨이 부여된 sentence-level의 텍스트이다. 
+[Bloomberg Financial News 120k](https://huggingface.co/datasets/genloop/bloomberg_financial_news_120k)는 약 120K 개의 라벨이 없는 document-level의 텍스트, [Yahoo Finance News Sentences](https://huggingface.co/datasets/ugursa/Yahoo-Finance-News-Sentences)는 약 25K 개의 bullish/neutral/bearish 라벨이 부여된 sentence-level의 텍스트이다. 
 
 이번 확장에서는 기존의 pre-training checkpoint를 그대로 사용하며, exact duplicate, boilerplate, near-duplicate 정제 절차는 fine-tuning에 사용하는 Yahoo Finance classification data에만 적용한다. label mapping은 기존과 동일하게 `0=bullish`, `1=neutral`, `2=bearish`로 유지한다.
 
