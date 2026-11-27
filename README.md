@@ -319,7 +319,7 @@ BERT-base와 FinBERT는 세 class 모두에서 0.88–0.92 수준의 높은 대�
 종합하면, **pre-training의 효과는 fine-tuning data가 제한된 환경에서 가장 크게 나타났으며, data size가 증가함에 따라 그 이점은 감소하는 경향을 보였다.** 또한 low-data setting에서의 성능 향상은 특히 bullish와 bearish class의 recall 개선에서 두드러졌다. 이는 financial news pre-training이 적은 labeled data로 downstream sentence classification을 수행할 때 유용한 representation을 제공할 수 있음을 시사한다.
 
 
-### 8.3 사전학습 효과의 원천: 코퍼스 분석 -> 영어로
+### 8.3 The Source of Pre-training Effects: Corpus Analysis
 관찰된 성능 향상이 pre-training과 fine-tuning corpus 간의 content overlap에 의해 설명될 가능성을 점검하기 위해, 두 corpus가 실제로 어느 정도 유사한지 분석하였다.
 
 #### 8.3.1 N-gram Overlap 
